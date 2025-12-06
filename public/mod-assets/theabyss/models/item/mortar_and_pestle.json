@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "theabyss:item/mortar_and_pestle"
+  },
+  "render_type": "translucent"
+}

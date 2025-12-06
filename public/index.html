@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visor de Inventario Minecraft</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fuente moderna para UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+  <div class="app">
+    <aside class="sidebar left mods-panel">
+      <h3>Mods</h3>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+        <input id="modInput" type="file" accept=".jar" multiple />
+        <button id="uploadModBtn" class="btn small">Añadir mod(es)</button>
+      </div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+        <label style="font-size:13px;color:var(--subtext);">Tamaño icono: <span id="iconSizeLabel">64</span>px</label>
+        <input id="iconSizeRange" type="range" min="32" max="128" value="64" />
+        <label style="font-size:13px;color:var(--subtext);display:flex;align-items:center;gap:8px;"><input id="hover3DCheckbox" type="checkbox" checked /> Preview 3D al pasar el cursor</label>
+      </div>
+      <div id="modsList" style="margin-top:10px;max-height:320px;overflow:auto"></div>
+    </aside>
+
+    <main class="center">
+      <h1>Visor de Inventario Minecraft (local)</h1>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+        <input type="file" id="fileInput" accept=".dat" />
+        <button id="loadFile">Cargar Inventario</button>
+      </div>
+
+      <h2>Inventario</h2>
+      <div id="inventory" class="inventory"></div>
+
+      <div class="raw-panel">
+        <div class="raw-header">
+          <h2 id="datalist">Datos Crudos</h2>
+          <div class="raw-actions">
+            <button id="toggleRaw" class="btn small">Ocultar</button>
+            <button id="exportRaw" class="btn small">Exportar Raw</button>
+            <button id="exportInventory" class="btn small">Exportar Inventario</button>
+          </div>
+        </div>
+        <div id="rawContainer">
+          <pre id="rawOutput"></pre>
+        </div>
+      </div>
+      <!-- Debug panel temporal -->
+      <div class="debug-panel">
+        <div class="raw-header">
+          <h2>Debug (temporal)</h2>
+          <div class="raw-actions">
+            <button id="toggleDebug" class="btn small">Mostrar Debug</button>
+            <button id="showSelectedDebug" class="btn small">Mostrar Item Seleccionado</button>
+            <button id="showFullDebug" class="btn small">Mostrar Estructura Completa</button>
+            <button id="downloadRawDebug" class="btn small">Descargar .dat (raw)</button>
+          </div>
+        </div>
+        <pre id="debugOutput" class="debug-output" hidden></pre>
+      </div>
+
+      <div id="tooltip"></div>
+    </main>
+
+    <aside class="sidebar right">
+      <h3>Seleccionar ítems</h3>
+      <div class="controls">
+        <div id="multiToggle" class="multi-toggle" title="Alternar selección múltiple">Multi</div>
+        <div id="selectedCount" style="font-size:13px;color:var(--subtext);">0 seleccionados</div>
+        <div id="themeToggle" class="multi-toggle" title="Cambiar tema" style="margin-left:auto;">Tema</div>
+      </div>
+
+      <div class="search">
+        <input id="searchSelected" type="text" placeholder="Filtrar seleccionados...">
+      </div>
+
+      <div class="selected-list" id="selectedList"></div>
+
+      <div class="actions">
+        <button class="btn clear" id="clearSelection">Limpiar</button>
+        <button class="btn export" id="exportSelection">Exportar</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- three.js for simple model previews -->
+  <script src="https://unpkg.com/three@0.154.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>

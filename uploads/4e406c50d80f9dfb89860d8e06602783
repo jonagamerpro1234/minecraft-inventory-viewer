@@ -1,0 +1,6 @@
+
+Fatal error: Uncaught Exception: No valid array given for writeObject() in /usr/home/GamerTools/domains/gamertools.net/public_html/library/nbt/nbtReadWrite.php:395
+Stack trace:
+#0 /usr/home/GamerTools/domains/gamertools.net/public_html/public/applications/nbt_converter/nbt_save.php(10): NbtWriter->writeObject(NULL)
+#1 {main}
+  thrown in /usr/home/GamerTools/domains/gamertools.net/public_html/library/nbt/nbtReadWrite.php on line 395

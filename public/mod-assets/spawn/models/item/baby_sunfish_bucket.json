@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "spawn:item/newborn_sunfish_bucket"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "age": 0
+      },
+      "model": "spawn:item/baby_sunfish_bucket_newborn"
+    },
+    {
+      "predicate": {
+        "age": 1
+      },
+      "model": "spawn:item/baby_sunfish_bucket_baby"
+    }
+  ]
+}

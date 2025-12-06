@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alexscavesdelight:item/toxic_glazed_tremorzilla_block"
+  }
+}

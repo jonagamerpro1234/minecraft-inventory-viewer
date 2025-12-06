@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alexscavesdelight:item/caramel_pie_slice"
+  }
+}

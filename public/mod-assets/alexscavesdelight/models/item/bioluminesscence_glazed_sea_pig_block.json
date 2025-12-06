@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alexscavesdelight:item/bioluminesscence_glazed_sea_pig_block"
+  }
+}

@@ -12,7 +12,7 @@
   "dependencies": {
     "adm-zip": "^0.5.16",
     "express": "^5.1.0",
-    "multer": "^2.0.0",
+    "multer": "^2.1.0",
     "prismarine-nbt": "^2.7.0"
   }
 }
